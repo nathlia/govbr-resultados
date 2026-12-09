@@ -59,3 +59,25 @@ Desvios do DS por execução do `com` (os outros dois braços continuam em 0 em 
 Tela E (`novos-e.json` não arquivado; `novos.mjs` na passada `passada-adjudicada-20261119T1`): 24 cartões de violação
 fora da referência nas 27 execuções, 7 grupos, nenhum padrão por braço (um só de regra do DS, do `com`, em 2 execuções).
 A E é uma página construída, quase sem defeito além dos semeados.
+
+## Regra de espaçamento no site oficial (09/12/2026, D-233)
+
+A autora pediu para conferir no site oficial se há regra para margens e raios fora da escala. As páginas
+`gov.br/ds/fundamentos-visuais/espacamento` e `…/superficie` foram renderizadas em navegador sem interface e o texto
+está em `site-oficial-espacamento-20261209.txt` e `site-oficial-superficie-20261209.txt`.
+
+- **Espaçamento: há regra explícita.** "Existem 2 escalas de espaçamento no Design System que devem ser respeitadas."
+  e "Interfaces digitais do governo devem utilizar as escalas de espaçamentos existentes, além de todas as informações
+  contidas neste documento, sempre que possível." Escala Layout em incrementos de 8px, escala Ajuste de 4px ("apenas
+  textos e ícones podem utilizar a escala Ajuste"). Com isso passam a **confirmados**: botão da busca com −38px,
+  checkbox com margem de 5px e ícone do "Sair" com 10px (nenhum é múltiplo de 4).
+- **Essas frases não estão na base de regras do servidor** (busca literal por "Espaçamento" nos fundamentos devolve só
+  3 unidades de outros assuntos; nenhuma ocorrência de "escalas de espaçamento" nos arquivos da base). Por isso o `com`
+  citou a pergunta de consumo de tokens em vez da regra certa. É uma lacuna da base, a declarar.
+- **Raio: não há frase de obrigação.** A página lista os tokens (0, 4, 8, 16 px e pílula = altura/2) como "variação dos
+  arredondamentos de cantos possíveis para uma superfície neste DS". O botão "Sair" tem 39px de altura e raio de 20px:
+  na prática é uma pílula escrita com valor fixo, não uma forma fora do DS. Continua **norma fraca**, como o raio de
+  5px do botão fechar.
+
+Desvios do DS confirmados por execução do `com`, com os 7 de regra explícita (os outros braços em 0):
+D 4,44 em média (por execução: 4, 4, 4, 4, 3, 5, 6, 5, 5); F3 3,89 em média (4, 4, 3, 4, 4, 6, 4, 1, 5).
