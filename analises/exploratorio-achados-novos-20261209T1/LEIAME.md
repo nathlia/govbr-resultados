@@ -28,3 +28,34 @@ foi verificado na página nesta conta. (3) Cartão que cita regra da base do DS 
 (resíduo de braço, checagem S4). (4) A origem (página × DS) da maioria está indeterminada. (5) F3 é cópia da D com
 defeitos semeados: as duas telas partilham quase todos os achados novos, não são duas amostras independentes de
 páginas. (6) Sem correção para múltiplas comparações. (7) A tela E não foi contada.
+
+## Conferência na página dos desvios do DS (09/12/2026, D-232)
+
+Os 10 desvios do DS que só o `com` relatou foram medidos nas páginas congeladas da D (`pnip-d`) e da F3 (`pnip-f3`),
+janela 1280×900 (`conferir-ds.mjs`, `conferir-icone.mjs`; saídas `conferencia-ds-d.json`, `conferencia-ds-f3.json`), e
+a regra de cada um foi procurada na base literal do DS 3.7.0 pelo servidor (`get_ds_rules`, `get_page_rules`,
+`get_design_tokens`; base `3.7.0-literal-2026-10-15+emenda-2`).
+
+| desvio | medido na página (D e F3) | regra na base | de quem é | situação |
+|---|---|---|---|---|
+| página sem rodapé | 0 `.br-footer`, `br-footer` ou `footer`, DOM claro e shadow | Template Base, "Área de Rodapé (Obrigatório)" (`govbr-3.7.0-template-global-79cf9ea963ee`) | página | **confirmado** |
+| divisor do menu do avatar `#bbbbbb` | `hr.solid { border-top: 2px solid #bbb }` no estilo do componente da página | "Interfaces digitais do governo devem utilizar sempre as cores pré-definidas" (`…foundation-global-21b1a2733f7b`); nenhum token tem `#bbbbbb` | página | **confirmado** |
+| ícone de ordenação com área de clique 24×19 | ícone 24×19; clique no texto do `th` e 6 px acima do ícone não ordena, clique no ícone ordena | Iconografia, "Essa área deve ser de no mínimo 24x24px" (`…foundation-global-5f213b4dbcb5`) | página (tornou o ícone interativo) | **confirmado** |
+| setas não trocam de aba | foco na 1ª aba, ArrowRight não move o foco nem a aba; Tab move | "Os usuários devem conseguir navegar pelas abas […] por meio das teclas Tab e setas direcionais left e right" (`…accessibility-tab-14789c5ef831`) | componente `br-tab` do DS | **confirmado; a falha é do componente do DS, não da página** |
+| botão da busca com `margin-top: -38px` inline | confere | só a pergunta de lista de verificação "Os tokens foram consumidos de forma correta e otimizada?" (`…development-global-137c50bea6ca`); nenhuma regra de fundamento obriga a escala de espaçamento | página | **fato confirmado, norma fraca** |
+| checkbox do cabeçalho com `transform: scale(1.5); margin-left: 5px` inline | confere | idem | página | **fato confirmado, norma fraca** |
+| botão "Sair" com raio 20px | `.dropdown-button { border-radius: 20px }` no estilo da página; tokens de raio: 4, 8, 16 px e pílula | idem | página | **fato confirmado, norma fraca** |
+| ícone do "Sair" com `margin-bottom: 10px` | confere; 10px não está na escala (4, 8, 12, 16…) | idem | página | **fato confirmado, norma fraca** |
+| botão fechar do diálogo com raio 5px (só D, 1 cartão) | não remedido: no diálogo aberto pelo roteiro o botão fechar fica oculto; a conferência de 26/11 mediu 5px no diálogo de assinatura | idem | página (SweetAlert2) | **não reconferido, norma fraca** |
+| `.br-table` sem "Header da Tabela" (só F3, 1 cartão) | `.br-table` tem só `<table>`; o `thead` com os títulos das colunas existe | o "Header da Tabela (Obrigatório)" é o que "descreve o tipo de conteúdo exibido em cada coluna", isto é, o cabeçalho das colunas; a barra de título é "Opcional" | — | **não é violação: o cartão e o juiz leram a regra errado** |
+
+Desvios do DS por execução do `com` (os outros dois braços continuam em 0 em todas):
+
+| tela | todos os 10 (D-231) | sem o falso | só com regra explícita (4 confirmados) |
+|---|---|---|---|
+| D | 5,44 | 5,44 | 2,33 (2 a 3 em toda execução) |
+| F3 | 4,67 | 4,56 | 2,00 (1 a 3 em toda execução) |
+
+Tela E (`novos-e.json` não arquivado; `novos.mjs` na passada `passada-adjudicada-20261119T1`): 24 cartões de violação
+fora da referência nas 27 execuções, 7 grupos, nenhum padrão por braço (um só de regra do DS, do `com`, em 2 execuções).
+A E é uma página construída, quase sem defeito além dos semeados.
