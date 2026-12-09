@@ -73,3 +73,5 @@ const show = (title, P) => { console.log("\n" + title); for (const b of arms) co
 show("distintos por execução (todos)", per); show("só acessibilidade geral", perT("a11y")); show("só regras do DS", perT("ds"));
 for (const b of arms) console.log(b, "união nas 9:", ks.filter(k => G[k][b].size).length, " em ≥5 de 9:", ks.filter(k => G[k][b].size >= 5).length);
 writeFileSync(process.argv[3], JSON.stringify({ defeitos: ks.map(k => ({ defeito: k, tipo: G[k].tipo, sem: [...G[k].sem].sort(), ferramentas: [...G[k].ferramentas].sort(), com: [...G[k].com].sort() })), porExecucao: per, a11y: perT("a11y"), ds: perT("ds") }, null, 1));
+
+writeFileSync(process.argv[3].replace(/.json$/, "-cartoes.json"), JSON.stringify(rows, null, 1));
