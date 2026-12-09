@@ -81,3 +81,14 @@ está em `site-oficial-espacamento-20261209.txt` e `site-oficial-superficie-2026
 
 Desvios do DS confirmados por execução do `com`, com os 7 de regra explícita (os outros braços em 0):
 D 4,44 em média (por execução: 4, 4, 4, 4, 3, 5, 6, 5, 5); F3 3,89 em média (4, 4, 3, 4, 4, 6, 4, 1, 5).
+
+## Telas de desenvolvimento (09/12/2026, D-234)
+
+`dev-telas.mjs` conta os achados fora da referência nas 23 campanhas de desenvolvimento arquivadas (telas A
+`solicitacao`, A2 `acompanhamento`, B `vistorias`; versões 3.5.0 a 3.7.12 do servidor); saída em `dev-telas-saida.txt`.
+Só descrição: o servidor foi ajustado olhando para essas telas, as passadas são de 1ª passada (sem adjudicação), o
+agrupamento é automático (regra citada + elementos) e nada foi conferido na página.
+
+- Achados de regra do DS: `sem` 0 e `ferramentas` 0 nas 23 campanhas; `com` acima de 0 em 20 das 23 (as 3 em zero são
+  da A2). Na B, a página real grande, o `com` tem de 6 a 38 grupos por campanha.
+- Achados de acessibilidade geral: os três braços ficam na mesma faixa; na A e na B o `com` tende a ter um pouco menos.
