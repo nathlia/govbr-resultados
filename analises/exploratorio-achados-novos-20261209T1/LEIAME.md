@@ -9,16 +9,23 @@ da referência (D: `passada-adjudicada-20261118T1`, 534 cartões; F3: `passada-a
 texto observado do cartão, escrita à mão pelo assistente; cada defeito leva o tipo `a11y` (norma pública: WCAG, e-MAG,
 axe) ou `ds` (regra da base do DS: tokens, anatomia, modelo de página). Todos os cartões foram classificados.
 
+**Correção de agrupamento em 13/12/2026.** A expressão para `ArrowRight` passou a ter precedência sobre
+`AGUARDANDO_ANALISE`, pois o identificador da aba também aparece nos relatos em que o foco permaneceu
+no mesmo elemento. A nova execução sobre as mesmas passadas mudou apenas os cartões `T3-dac0cfaf4d`
+e `T3-2567295c22` (D, rodadas 3 e 9) e `T3-d46de3d051` (F3, rodada 5). Nas três rodadas, outros relatos
+já registravam o problema de rótulo. A falha das setas aparece em D nas rodadas 3, 6, 7, 8 e 9 e em F3
+nas rodadas 5 e 9. As tabelas abaixo incorporam a correção. Os julgamentos originais permanecem iguais.
+
 **Resultado (defeitos distintos por execução, média de 9; permutação exata por troca de sinais, bicaudal).**
 
 | tela | conjunto | sem | ferramentas | com | com − ferramentas | com − sem |
 |---|---|---|---|---|---|---|
-| D | todos | 14,78 | 15,44 | 19,33 | +3,89 (p 0,0156) | +4,56 (p 0,0078) |
+| D | todos | 14,78 | 15,44 | 19,56 | +4,11 (p 0,0078) | +4,78 (p 0,0039) |
 | D | acessibilidade geral | 14,78 | 15,44 | 13,89 | −1,56 (p 0,1250) | −0,89 (p 0,5391) |
-| D | regras do DS | 0 | 0 | 5,44 | +5,44 (p 0,0039) | +5,44 (p 0,0039) |
-| F3 | todos | 14,11 | 14,89 | 19,56 | +4,67 (p 0,0078) | +5,44 (p 0,0039) |
+| D | regras do DS | 0 | 0 | 5,67 | +5,67 (p 0,0039) | +5,67 (p 0,0039) |
+| F3 | todos | 14,11 | 14,89 | 19,67 | +4,78 (p 0,0078) | +5,56 (p 0,0039) |
 | F3 | acessibilidade geral | 14,11 | 14,89 | 14,89 | 0,00 (p 1,0000) | +0,78 (p 0,1250) |
-| F3 | regras do DS | 0 | 0 | 4,67 | +4,67 (p 0,0039) | +4,67 (p 0,0039) |
+| F3 | regras do DS | 0 | 0 | 4,78 | +4,78 (p 0,0039) | +4,78 (p 0,0039) |
 
 Lista dos defeitos e em quantas execuções cada braço os relatou: `novos-d-agrupado.json`, `novos-f3-agrupado.json`.
 
@@ -53,8 +60,8 @@ Desvios do DS por execução do `com` (os outros dois braços continuam em 0 em 
 
 | tela | todos os 10 (D-231) | sem o falso | só com regra explícita (4 confirmados) |
 |---|---|---|---|
-| D | 5,44 | 5,44 | 2,33 (2 a 3 em toda execução) |
-| F3 | 4,67 | 4,56 | 2,00 (1 a 3 em toda execução) |
+| D | 5,67 | 5,67 | 2,56 (2 a 3 em toda execução) |
+| F3 | 4,78 | 4,67 | 2,11 (1 a 3 em toda execução) |
 
 Tela E (`novos-e.json` não arquivado; `novos.mjs` na passada `passada-adjudicada-20261119T1`): 24 cartões de violação
 fora da referência nas 27 execuções, 7 grupos, nenhum padrão por braço (um só de regra do DS, do `com`, em 2 execuções).
@@ -80,7 +87,7 @@ está em `site-oficial-espacamento-20261209.txt` e `site-oficial-superficie-2026
   5px do botão fechar.
 
 Desvios do DS confirmados por execução do `com`, com os 7 de regra explícita (os outros braços em 0):
-D 4,44 em média (por execução: 4, 4, 4, 4, 3, 5, 6, 5, 5); F3 3,89 em média (4, 4, 3, 4, 4, 6, 4, 1, 5).
+D 4,67 em média (por execução: 4, 4, 5, 4, 3, 5, 6, 5, 6); F3 4,00 em média (4, 4, 3, 4, 5, 6, 4, 1, 5).
 
 ## Telas de desenvolvimento (09/12/2026, D-234)
 

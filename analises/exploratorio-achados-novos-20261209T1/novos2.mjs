@@ -2,8 +2,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 const rows = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const R = [
  ["abas sem role=tab / aria-selected", /role=tab|aria-selected/i, "a11y"],
- ["abas: aria-label diferente do texto visível", /AGUARDANDO_ANALISE/i, "a11y"],
+ // A observação de teclado pode citar o identificador da aba para demonstrar que o foco não mudou.
  ["setas do teclado não trocam de aba", /arrowright/i, "ds"],
+ ["abas: aria-label diferente do texto visível", /AGUARDANDO_ANALISE/i, "a11y"],
  ["'Trocar unidade' é span clicável fora do teclado", /trocar unidade/i, "a11y"],
  ["menu do avatar: role=menu sem menuitem", /menuitem/i, "a11y"],
  ["opções dos filtros são label sem input, fora do teclado", /sem input|br-radio|opções do menu de filtro/i, "a11y"],
